@@ -1,0 +1,14 @@
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+htmlcov/
+tests_backup/
+*.backup
+.env
+*.pem
+reports/
+.DS_Store
