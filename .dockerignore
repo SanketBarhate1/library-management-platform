@@ -1,0 +1,12 @@
+venv/
+.venv/
+.git/
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+tests_backup/
+*.backup
+reports/
+.env
+*.pem
