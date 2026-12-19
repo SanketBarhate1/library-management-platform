@@ -70,7 +70,7 @@ pipeline {
             steps {
                 sh '''
                     docker save $IMAGE_NAME:$BUILD_NUMBER |
-                    docker exec -i minikube docker load
+                    docker exec -i minikube ctr -n k8s.io images import -
                 '''
             }
         }
