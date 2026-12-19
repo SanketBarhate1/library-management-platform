@@ -1,6 +1,8 @@
 from datetime import datetime
 from uuid import uuid4
 from database.db import db
+from app.models.book import Book
+from app.models.user import User
 
 
 class LibraryService:
@@ -16,13 +18,7 @@ class LibraryService:
         if role not in ["Student", "Faculty"]:
             raise ValueError("Invalid user role")
 
-        user = {
-            "user_id": user_id,
-            "name": name,
-            "email": email,
-            "role": role,
-            "active_loans": 0
-        }
+        user = User.create(user_id, name, email, role)
 
         db.users[user_id] = user
         return user
@@ -55,14 +51,7 @@ class LibraryService:
         if total_copies < 1:
             raise ValueError("Total copies must be at least 1")
 
-        book = {
-            "book_id": book_id,
-            "title": title,
-            "author": author,
-            "isbn": isbn,
-            "total_copies": total_copies,
-            "available_copies": total_copies
-        }
+        book = Book.create(book_id, title, author, isbn, total_copies)
 
         db.books[book_id] = book
         return book
