@@ -56,7 +56,7 @@ pipeline {
                     $IMAGE_NAME
 
                     curl --fail --retry 10 \
-                    --retry-connrefused --retry-delay 2 \
+                    --retry-all-errors --retry-connrefused --retry-delay 2 \
                     http://127.0.0.1:5002/api/health
                 '''
             }
